@@ -16,11 +16,11 @@ def wa(text):
 
 # ---------- <head> ----------
 rep('<html lang="fr">', '<html lang="ar" dir="rtl">')
-rep("content=\"fluX calcule le chiffre d'affaires réel de votre commerce en 2 minutes par jour. Pensé pour les commerçants et commerçantes de Tunisie. Essai gratuit : 1er mois offert, inscription en une minute.\"",
-    'content="fluX يحسبلك رقم المعاملات والربح الحقيقي متاع تجارتك في دقيقتين في النهار. مصنوع للتجّار والتاجرات في تونس. تجربة مجانية: الشهر الأول بلاش."')
+rep("content=\"fluX calcule le chiffre d'affaires réel de votre commerce en 2 minutes par jour. Pensé pour les commerçants et commerçantes de Tunisie. Essai gratuit : 15 jours offerts, inscription en une minute.\"",
+    'content="fluX يحسبلك رقم المعاملات والربح الحقيقي متاع تجارتك في دقيقتين في النهار. مصنوع للتجّار والتاجرات في تونس. تجربة مجانية: 15 يوم بلاش."')
 rep('content="fluX — Trouvez votre X."', 'content="fluX — لقى الـX متاعك."')
-rep('content="Sachez enfin combien votre commerce vous rapporte. Essai gratuit : 1er mois offert, inscription en une minute."',
-    'content="اعرف أخيرًا قدّاش تربّحك تجارتك. تجربة مجانية: الشهر الأول بلاش."')
+rep('content="Sachez enfin combien votre commerce vous rapporte. Essai gratuit : 15 jours offerts, inscription en une minute."',
+    'content="اعرف أخيرًا قدّاش تربّحك تجارتك. تجربة مجانية: 15 يوم بلاش."')
 # Arabic fonts first in each family; Latin fonts stay for numbers/brand.
 rep("family=Fraunces:", "family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Fraunces:")
 rep("--serif:'Fraunces',", "--serif:'Noto Naskh Arabic','Fraunces',")
@@ -51,8 +51,8 @@ RTL_CSS = """
 rep("</style>", RTL_CSS + "</style>", 1)
 
 # ---------- announce + nav ----------
-rep('<b>Essai gratuit&nbsp;: 1<sup>er</sup> mois offert</b> · <a href="/signup" data-cta="announce">Commencer maintenant →</a>',
-    '<b>تجربة مجانية: الشهر الأول بلاش</b> · <a href="/signup" data-cta="announce">ابدا توّا ←</a>')
+rep('<b>Essai gratuit&nbsp;: 15 jours offerts</b> · <a href="/signup" data-cta="announce">Commencer maintenant →</a>',
+    '<b>تجربة مجانية: 15 يوم بلاش</b> · <a href="/signup" data-cta="announce">ابدا توّا ←</a>')
 rep('aria-label="Navigation principale"', 'aria-label="القائمة الرئيسية"')
 rep('<span class="nav-tag">Trouvez votre X.</span>', '<span class="nav-tag">لقى الـX متاعك.</span>')
 rep('<a class="nav-login" href="/login" data-cta="login">Se connecter</a>',
@@ -63,12 +63,10 @@ rep("Commencer l'essai gratuit</a>", "ابدا التجربة المجانية</
 rep("<span>Commencer l'essai gratuit</span>", "<span>ابدا التجربة المجانية</span>")
 rep(">Je commence mon essai gratuit<", ">نبدا التجربة المجانية متاعي<")
 rep(">Demander une démo</a>", ">اطلب ديمو</a>")
-rep(">Essayer le Palier 1 gratuitement</a>", ">جرّب الباقة 1 بلاش</a>")
-rep(">Essayer le Palier 2 gratuitement</a>", ">جرّب الباقة 2 بلاش</a>")
 
 # ---------- hero ----------
 rep(">Pour les commerçants et commerçantes de Tunisie<", ">للتجّار والتاجرات في تونس<")
-rep('<span>1<sup>er</sup> mois gratuit</span>', '<span>الشهر الأول مجاني</span>')
+rep('<span>15 jours gratuits</span>', '<span>15 يوم بلاش</span>')
 rep('<span>Accompagnement 1 à 1</span>', '<span>مرافقة شخصية</span>')
 
 # ---------- app mockups (the app's own Arabic labels) ----------
@@ -166,29 +164,33 @@ rep(">Prénom, type de commerce, ville<", ">الاسم، نوع التجارة،
 for fr, ar in [
     (">Tarifs<", ">الأسعار<"),
     (">Simple à comprendre, comme le reste<", ">ساهلة تتفهم، كيف الباقي<"),
-    (">L'essai gratuit d'un mois est valable sur les deux paliers. Vous choisissez celui qui vous convient, et vous pourrez en changer plus tard.<",
-     ">التجربة المجانية متاع شهر صالحة للباقتين. تختار اللي يناسبك، وتنجم تبدّل بعد.<"),
-    ('<span class="plan-name">Palier 1</span>', '<span class="plan-name">الباقة 1</span>'),
-    ('<span class="plan-name">Palier 2</span>', '<span class="plan-name">الباقة 2</span>'),
+    (">Une seule offre, tout compris. Les 15 premiers jours sont offerts, sans carte bancaire.<",
+     ">عرض واحد، كلّ شي فيه. الـ15 يوم الأولين بلاش، بلا كارطة بنكية.<"),
+    (">Tout compris<", ">كلّ شي فيه<"),
     ('<span>TND / mois</span>', '<span>د.ت / الشهر</span>'),
-    ('<span class="plan-first">1<sup>er</sup> mois offert</span>', '<span class="plan-first">الشهر الأول بلاش</span>'),
-    (">Pour savoir, chaque mois, si vous gagnez vraiment de l'argent.<", ">باش تعرف، كل شهر، إذا تربح فلوس بالحق.<"),
-    (">Saisie rapide des ventes<", ">تسجيل البيع بالخفّة<"),
-    (">Dépenses catégorisées, pro ou perso<", ">مصاريف مرتّبة، متاع الخدمة ولا الدار<"),
-    (">Un chiffre clair&nbsp;: ce que vous avez gagné<", ">رقم واضح: قدّاش ربحت<"),
-    (">Le plus complet<", ">الأكمل<"),
-    (">Pour suivre où part l'argent, qui vous doit encore, et votre stock.<", ">باش تتبّع وين تمشي الفلوس، شكون مازال يتسالك، والسلعة متاعك.<"),
-    (">Tout le Palier 1<", ">الكلّ متاع الباقة 1<"),
-    (">Historique et tendances sur l'année<", ">التاريخ والتطوّر على العام<"),
-    (">Suivi des impayés<", ">متابعة الكريدي<"),
-    (">Alertes de stock<", ">تنبيهات المخزون<"),
-    ('<b>Bientôt</b> Palier 3 · 79 TND / mois : facturation et suivi des fournisseurs. En préparation.',
-     '<b>قريب</b> الباقة 3 · 79 د.ت / الشهر: الفواتير ومتابعة المزوّدين. قاعدين نحضّروها.'),
+    ('<span class="plan-first">15 jours offerts</span>', '<span class="plan-first">الـ15 يوم الأولين بلاش</span>'),
+    (">Arrêtez de deviner. Sachez exactement ce que votre activité vous rapporte.<",
+     ">بطّل التخمين. اعرف بالضبط قدّاش يربّحك نشاطك.<"),
+    (">Un tableau de bord complet&nbsp;: tous vos chiffres clés réunis sur un seul écran<",
+     ">لوحة تحكّم كاملة: كلّ الأرقام المهمّة متاعك مجمّعة في شاشة وحدة<"),
+    (">Votre vrai bénéfice chaque mois&nbsp;: ce qu'il vous reste vraiment, une fois tout payé<",
+     ">ربحك الحقيقي كل شهر: اللي يبقالك بالحق بعد ما تخلّص كلّ شي<"),
+    (">Une vente notée en quelques secondes, depuis votre téléphone, même en plein rush<",
+     ">بيعة تتسجّل في ثواني من التليفون، حتى وقت الزحمة<"),
+    (">Zéro impayé oublié&nbsp;: voyez qui vous doit de l'argent et depuis combien de jours<",
+     ">ما يتنسّى حتى كريدي: شوف شكون يتسالك ومن قدّاش من يوم<"),
+    (">Votre stock vous prévient avant la rupture, pour ne plus perdre une seule vente<",
+     ">السلعة متاعك تنبّهك قبل ما تخلّص، باش ما تضيّع حتى بيعة<"),
+    (">La marge de chacun de vos produits&nbsp;: sachez lesquels vous enrichissent vraiment<",
+     ">الهامش متاع كل منتوج: اعرف أنهي واحد يربّحك بالحق<"),
+    (">Pro et perso bien séparés&nbsp;: votre argent ne se mélange plus<",
+     ">مصاريف الخدمة ومصاريف الدار مفرّقين: فلوسك ما عادش تتخلّط<"),
+    (">Votre objectif du mois et votre année en un coup d'œil&nbsp;: voyez si vous avancez<",
+     ">هدف الشهر والعام كامل في نظرة وحدة: شوف إذا قاعد تتقدّم<"),
+    (">Essayer gratuitement pendant 15 jours<", ">جرّب بلاش 15 يوم<"),
+    (">Ou 390 TND par an&nbsp;: 2 mois offerts.<", ">ولا 390 د.ت في العام: شهرين بلاش.<"),
 ]:
     rep(fr, ar)
-
-# Palier 2: extra feature line (Arabic page only).
-rep(">الكلّ متاع الباقة 1</li>", ">الكلّ متاع الباقة 1</li>\n            <li><b>تحليل</b> يوريك إذا تجارتك قاعدة تتطوّر ولا لا</li>")
 
 # ---------- demo ----------
 for fr, ar in [
@@ -208,30 +210,31 @@ for fr, ar in [
     (">Un message pré-rempli s'ouvre dans WhatsApp avec vos informations.<", ">يتحلّ ميساج حاضر في واتساب بالمعلومات متاعك.<"),
 ]:
     rep(fr, ar)
-rep('href="https://wa.me/21623958603?text=Bonjour%2C%20je%20veux%20essayer%20fluX%20avec%20le%201er%20mois%20offert."',
-    'href="' + wa("عسلامة، نحب نجرّب fluX بالشهر الأول بلاش.") + '"')
+rep('href="https://wa.me/21623958603?text=Bonjour%2C%20je%20veux%20essayer%20fluX%20avec%20les%2015%20jours%20offerts."',
+    'href="' + wa("عسلامة، نحب نجرّب fluX بالـ15 يوم بلاش.") + '"')
 
 # ---------- FAQ ----------
 for fr, ar in [
     (">Questions fréquentes<", ">أسئلة متكرّرة<"),
     (">Vous hésitez encore&nbsp;? C'est normal.<", ">مازلت متردّد؟ عادي.<"),
     (">Comment je paie, et quand&nbsp;?<", ">كيفاش نخلّص، ووقتاش؟<"),
-    (">Votre premier mois est offert, donc rien à payer pour démarrer. Ensuite, pour l'instant, le paiement se fait en dinars, directement avec nous sur WhatsApp. Le paiement en ligne viendra plus tard.<",
-     ">الشهر الأول بلاش، يعني ما تخلّص حتى شي باش تبدا. من بعد، توّا، الخلاص يكون بالدينار، مباشرة معانا على واتساب. الخلاص أونلاين جاي بعد.<"),
-    (">Que se passe-t-il à la fin du mois offert&nbsp;?<", ">شنوّة يصير في آخر الشهر المجاني؟<"),
-    (">Nous vous demandons si vous souhaitez continuer, et avec quel palier. Rien n'est prélevé automatiquement.<",
-     ">نسألوك إذا تحب تكمّل، وبأنهي باقة. حتى شي ما يتنحّى وحدو.<"),
+    (">Vos 15 premiers jours sont offerts, donc rien à payer pour démarrer. Ensuite, pour l'instant, le paiement se fait en dinars, directement avec nous sur WhatsApp. Le paiement en ligne viendra plus tard.<",
+     ">الـ15 يوم الأولين بلاش، يعني ما تخلّص حتى شي باش تبدا. من بعد، توّا، الخلاص يكون بالدينار، مباشرة معانا على واتساب. الخلاص أونلاين جاي بعد.<"),
+    (">Que se passe-t-il à la fin des 15 jours offerts&nbsp;?<", ">شنوّة يصير في آخر الـ15 يوم المجانية؟<"),
+    (">Nous vous demandons si vous souhaitez continuer. Rien n'est prélevé automatiquement.<",
+     ">نسألوك إذا تحب تكمّل. حتى شي ما يتنحّى وحدو.<"),
     (">Puis-je voir une démo avant de commencer&nbsp;?<", ">نجّم نشوف ديمو قبل ما نبدا؟<"),
     (">Oui. Remplissez le petit formulaire «&nbsp;Demander une démo&nbsp;» plus haut&nbsp;: votre message est prêt dans WhatsApp, il ne reste qu'à l'envoyer.<",
      ">إيه. عمّر الفورميلار الصغير «اطلب ديمو» الفوق: الميساج يكون حاضر في واتساب، ما عليك كان تبعثو.<"),
     (">Je ne suis pas à l'aise avec la technologie. Est-ce pour moi&nbsp;?<", ">ما نيش متعوّد على التكنولوجيا. هذا ينجم يكون ليّا؟<"),
     (">Oui, c'est justement pour vous. L'application est pensée pour le téléphone, en français, en arabe ou en anglais, et nous vous accompagnons personnellement au démarrage.<",
      ">إيه، هو بالضبط ليك. التطبيق مصنوع للتليفون، بالعربي، بالفرنسي ولا بالأنقليزي، ونرافقوك شخصيًا في البداية.<"),
-    (">Quelle différence entre le Palier 1 et le Palier 2&nbsp;?<", ">شنوّة الفرق بين الباقة 1 والباقة 2؟<"),
-    (">Le Palier 1 vous donne votre chiffre du mois : ventes, dépenses, ce que vous avez gagné. Le Palier 2 ajoute l'historique de l'année, le suivi des impayés et les alertes de stock. Vous pouvez changer de palier à votre prochaine échéance.<",
-     ">الباقة 1 تعطيك رقم الشهر: البيع، المصاريف، وقدّاش ربحت. الباقة 2 تزيد تاريخ العام، متابعة الكريدي وتنبيهات المخزون. تنجم تبدّل الباقة في الخلاص الجاي.<"),
+    (">Qu'est-ce qui est inclus dans l'offre&nbsp;?<", ">شنوّة اللي فيه العرض؟<"),
+    (">Tout. Une seule offre, à 39&nbsp;TND par mois (ou 390&nbsp;TND par an, soit 2 mois offerts)&nbsp;: votre bénéfice du mois, les ventes, les dépenses, les impayés, le stock, les marges et l'historique de l'année.<",
+     ">كلّ شي. عرض واحد، بـ39 د.ت في الشهر (ولا 390 د.ت في العام، يعني شهرين بلاش): ربح الشهر، البيعات، المصاريف، الكريدي، السلعة، الهوامش وتاريخ العام.<"),
     (">Je n'ai pas de stock, ou pas de clients à crédit. Est-ce utile&nbsp;?<", ">ما عنديش سلعة، ولا ما عنديش كليان بالكريدي. ينفعني؟<"),
-    (">Oui. Le Palier 1 suffit pour savoir ce que vous gagnez, sans stock ni impayés à suivre.<", ">إيه. الباقة 1 تكفي باش تعرف قدّاش تربح، بلا سلعة ولا كريدي تتبّعو.<"),
+    (">Oui. Vous utilisez ce dont vous avez besoin, le reste reste simplement vide. L'essentiel&nbsp;: savoir ce que vous gagnez vraiment.<",
+     ">إيه. تستعمل اللي تحتاجو، والباقي يبقى فارغ ساكت. الأهمّ: تعرف قدّاش تربح بالحق.<"),
     (">L'application existe en quelles langues&nbsp;?<", ">التطبيق بأنهي لغات؟<"),
     (">En français, en arabe et en anglais.<", ">بالعربي، بالفرنسي وبالأنقليزي.<"),
     (">Qui me répond sur WhatsApp&nbsp;?<", ">شكون يجاوبني على واتساب؟<"),
@@ -258,8 +261,8 @@ for fr, ar in [
     (">Déjà un compte ? Se connecter<", ">عندك حساب؟ ادخل<"),
     ('aria-label="fluX sur Instagram"', 'aria-label="fluX على إنستغرام"'),
     ('aria-label="fluX sur Facebook"', 'aria-label="fluX على فايسبوك"'),
-    ('<small>1<sup>er</sup> mois gratuit · <a href="#demo" tabindex="-1" style="font-weight:600;">اطلب ديمو</a></small>',
-     '<small>الشهر الأول مجاني · <a href="#demo" tabindex="-1" style="font-weight:600;">اطلب ديمو</a></small>'),
+    ('<small>15 jours gratuits · <a href="#demo" tabindex="-1" style="font-weight:600;">اطلب ديمو</a></small>',
+     '<small>15 يوم بلاش · <a href="#demo" tabindex="-1" style="font-weight:600;">اطلب ديمو</a></small>'),
 ]:
     rep(fr, ar)
 
@@ -281,7 +284,7 @@ for fr, ar in [
      '<h1>تبيع كل نهار. أما قدّاش يقعدلك <em>بالحق</em>؟</h1>'),
     (">Ventes, dépenses, crédits clients et stock&nbsp;: fluX fait les calculs à votre place et vous montre votre vrai bénéfice, sur votre téléphone, en dinars.<",
      ">البيع، المصاريف، الكريدي والسلعة: fluX يعمل الحسابات في بلاصتك ويوريك الربح الحقيقي متاعك، من تليفونك، وبالدينار.<"),
-    ('<span>1<sup>er</sup> mois offert</span>', '<span>الشهر الأول بلاش</span>'),
+    ('<span>15 jours offerts</span>', '<span>15 يوم بلاش</span>'),
     ('<span>Sans carte bancaire</span>', '<span>بلا كارطة بنكية</span>'),
     ('<span>Inscription en 1 minute</span>', '<span>التسجيل في دقيقة</span>'),
     ('>← Faites glisser pour voir les autres écrans →<', '>← اسحب باش تشوف الشاشات الأخرى →<'),
@@ -305,15 +308,15 @@ for fr, ar in [
      "<h3>اعمل حسابك</h3><p>الإيميل متاعك وكلمة سرّ، وبرّا. بلاش، وبلا كارطة بنكية.</p>"),
     ("<h3>On vous aide à démarrer</h3><p>Une vraie personne vous accompagne sur WhatsApp pour ajouter vos produits et vos premières ventes.</p>",
      "<h3>نعاونوك باش تبدا</h3><p>عبد حقيقي يرافقك على واتساب باش تزيد السلعة متاعك وأوّل بيعاتك.</p>"),
-    ("<h3>Vous voyez votre vrai bénéfice</h3><p>Dès vos premières ventes et dépenses, fluX calcule ce que vous gagnez. Le 1<sup>er</sup> mois est offert.</p>",
-     "<h3>تشوف الربح الحقيقي متاعك</h3><p>من أوّل بيعات ومصاريف، fluX يحسبلك قدّاش تربح. والشهر الأول بلاش.</p>"),
+    ("<h3>Vous voyez votre vrai bénéfice</h3><p>Dès vos premières ventes et dépenses, fluX calcule ce que vous gagnez. Les 15 premiers jours sont offerts.</p>",
+     "<h3>تشوف الربح الحقيقي متاعك</h3><p>من أوّل بيعات ومصاريف، fluX يحسبلك قدّاش تربح. والـ15 يوم الأولين بلاش.</p>"),
     (">Qui est derrière fluX&nbsp;?<", ">شكون ورا fluX؟<"),
     (">Une personne, pas un robot<", ">عبد حقيقي، موش روبو<"),
     ('alt="Nada, fondatrice de fluX"', 'alt="ندى، مؤسِّسة fluX"'),
     ("« TEXTE À ÉCRIRE : qui vous êtes, pourquoi vous avez créé fluX, et que c'est vous qui répondez sur WhatsApp. »",
      "« نص باش يتكتب: شكونك، علاش عملت fluX، وإنّك إنتِ اللي تجاوب على واتساب. »"),
     ("<b>Nada, fondatrice de fluX</b>", "<b>ندى، مؤسِّسة fluX</b>"),
-    (">Votre premier mois est gratuit. Commencez en une minute.<", ">الشهر الأول بلاش. ابدا في دقيقة.<"),
+    (">Vos 15 premiers jours sont gratuits. Commencez en une minute.<", ">الـ15 يوم الأولين بلاش. ابدا في دقيقة.<"),
     ("</style>", "  html[dir=\"rtl\"] .founder{ text-align:right; }\n  @media (max-width:560px){ html[dir=\"rtl\"] .founder{ text-align:center; } }\n</style>"),
 ]:
     if fr not in s: sys.exit(f"MANQUANT: {fr[:90]}")
