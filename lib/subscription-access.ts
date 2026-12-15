@@ -17,10 +17,14 @@ export function hasActiveAccess(subscription: AccessFields, now: Date = new Date
   return !subscription.currentPeriodEnd || subscription.currentPeriodEnd > now;
 }
 
-/** An unexpired trial always grants full access — no regression on today's trial UX. */
+/**
+ * Flux has a single offer (the former Palier 2), so anyone with active
+ * access — trial or paid — gets every feature. Kept under its old name so
+ * the many page/action guards don't all change at once; it no longer looks
+ * at `tier`.
+ */
 export function canAccessPalier2(subscription: AccessFields): boolean {
-  if (!hasActiveAccess(subscription)) return false;
-  return subscription.status === "TRIALING" || subscription.tier === "PALIER_2";
+  return hasActiveAccess(subscription);
 }
 
 /** Call as the first line of a Palier-2-only Server Component page. */

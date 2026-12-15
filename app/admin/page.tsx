@@ -224,7 +224,7 @@ export default async function AdminPage({
                       <span className={`g-badge ${badge}`}>{label}</span>
                       {pendingChoice && (
                         <div className="g-hint" style={{ margin: "4px 0 0" }}>
-                          A choisi {pendingChoice.tier === "PALIER_1" ? "Palier 1" : "Palier 2"} (
+                          A choisi l&apos;offre Flux (
                           {pendingChoice.billingInterval === "ANNUAL" ? "annuel" : "mensuel"},{" "}
                           {fmt(pendingChoice.priceAmount)}) — en attente de paiement
                         </div>
@@ -237,14 +237,6 @@ export default async function AdminPage({
                           style={{ display: "flex", gap: 6, alignItems: "center" }}
                         >
                           <input type="hidden" name="userId" value={u.id} />
-                          <select
-                            name="tier"
-                            defaultValue={u.subscription?.tier ?? "PALIER_2"}
-                            className="g-status-select"
-                          >
-                            <option value="PALIER_1">Palier 1 (19 DT)</option>
-                            <option value="PALIER_2">Palier 2 (39 DT)</option>
-                          </select>
                           <select
                             name="billingInterval"
                             defaultValue={u.subscription?.billingInterval ?? "MONTHLY"}

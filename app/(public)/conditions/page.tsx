@@ -27,7 +27,7 @@ export default function ConditionsPage() {
 
       <h2>3. Essai gratuit</h2>
       <p>
-        Chaque nouveau compte bénéficie d&apos;un mois d&apos;essai gratuit, avec accès complet, sans carte
+        Chaque nouveau compte bénéficie de 15 jours d&apos;essai gratuit, avec accès complet, sans carte
         bancaire. À la fin de l&apos;essai, l&apos;accès est suspendu jusqu&apos;à la souscription d&apos;un
         abonnement. Tes données sont conservées.
       </p>
@@ -35,15 +35,13 @@ export default function ConditionsPage() {
       <h2>4. Abonnements et prix</h2>
       <ul>
         <li>
-          Palier 1 : {TIER_PRICING.PALIER_1.monthly} DT par mois ou {TIER_PRICING.PALIER_1.annual} DT par an.
-        </li>
-        <li>
-          Palier 2 : {TIER_PRICING.PALIER_2.monthly} DT par mois ou {TIER_PRICING.PALIER_2.annual} DT par an.
+          Abonnement Flux : {TIER_PRICING.PALIER_2.monthly} DT par mois ou {TIER_PRICING.PALIER_2.annual} DT par
+          an, avec toutes les fonctionnalités.
         </li>
       </ul>
       <p>
         L&apos;accès payant est activé dès réception du paiement, pour la durée choisie (un mois ou un an). Un
-        changement de palier s&apos;applique à partir du paiement suivant, sans calcul au prorata. Les prix
+        passage du mensuel à l&apos;annuel (ou l&apos;inverse) s&apos;applique à partir du paiement suivant, sans calcul au prorata. Les prix
         peuvent évoluer : tout changement est annoncé à l&apos;avance et ne s&apos;applique pas à une période
         déjà payée.
       </p>

@@ -3,9 +3,9 @@ import { prisma } from "@/lib/prisma";
 
 export { TIER_PRICING, priceFor } from "@/lib/pricing";
 
-// Free trial length for every new account (calendar month, not a fixed
-// number of days — "un mois gratuit" is what the marketing copy promises).
-export const TRIAL_MONTHS = 1;
+// Free trial length for every new account: 15 days (what the marketing copy
+// promises). Existing trials keep the end date they were created with.
+export const TRIAL_DAYS = 15;
 
 export function addDays(date: Date, days: number): Date {
   const d = new Date(date);
@@ -44,7 +44,7 @@ export const getOrCreateSubscription = cache(async function getOrCreateSubscript
       tier: "PALIER_2",
       status: "TRIALING",
       currentPeriodStart: now,
-      currentPeriodEnd: addMonths(now, TRIAL_MONTHS),
+      currentPeriodEnd: addDays(now, TRIAL_DAYS),
     },
   });
 });

@@ -1,8 +1,9 @@
 import type { BillingInterval, SubscriptionTier } from "@prisma/client";
 
-// PIBA's two Phase-1 tiers (Palier 3 is Phase 2, not modeled yet). Palier 1
-// gets the annual price at the same ~2-months-free ratio Palier 2 already
-// used (39×12 − 2×39 = 390 → 19×12 − 2×19 = 190).
+// Flux sells ONE offer: the full product, formerly "Palier 2" (39 DT/month,
+// 390 DT/year = 2 months free). The PALIER_1 entry is a leftover of the
+// two-tier model — nothing sells it and no account uses it; it stays only
+// because SubscriptionTier is still a database enum.
 // Pure data, no server imports — safe to use from Client Components (e.g.
 // the signup form's tier picker). lib/subscription.ts re-exports these.
 export const TIER_PRICING: Record<SubscriptionTier, { monthly: number; annual: number }> = {

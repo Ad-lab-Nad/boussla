@@ -106,16 +106,16 @@ export async function signUp(
     // already has a subscription.
     const subscription = await getOrCreateSubscription(user.id);
 
-    // Tier picked on the landing page (?plan=palier1|palier2), carried
-    // through the signup form: recorded as the trial's pending choice — the
-    // same thing chooseBillingPlan stores — so the Abonnement page and the
-    // back office show it. The trial itself still grants full access.
+    // A pricing button on the landing page (?plan=…, carried through the
+    // signup form) is recorded as the trial's pending choice — the same
+    // thing chooseBillingPlan stores — so the Abonnement page and the back
+    // office show it. There is a single offer now, so any plan value means
+    // it (old links still say palier1/palier2). The trial grants full access.
     const plan = formData.get("plan");
-    const tier = plan === "palier1" ? "PALIER_1" : plan === "palier2" ? "PALIER_2" : null;
-    if (tier && subscription.status === "TRIALING") {
+    if (plan && subscription.status === "TRIALING") {
       await prisma.subscription.update({
         where: { id: subscription.id },
-        data: { tier, billingInterval: "MONTHLY", priceAmount: priceFor(tier, "MONTHLY") },
+        data: { tier: "PALIER_2", billingInterval: "MONTHLY", priceAmount: priceFor("PALIER_2", "MONTHLY") },
       });
     }
 

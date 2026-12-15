@@ -17,34 +17,11 @@ function monthsOffered(monthly: number, annual: number) {
   return Math.round((monthly * 12 - annual) / monthly);
 }
 
-function tiers(t: TFunction) {
-  return [
-    {
-      tier: "PALIER_1" as const,
-      name: t("gestion.abonnement.palier1Name"),
-      tagline: t("gestion.abonnement.palier1Tagline"),
-      features: [
-        t("gestion.abonnement.palier1Feature1"),
-        t("gestion.abonnement.palier1Feature2"),
-        t("gestion.abonnement.palier1Feature3"),
-        t("gestion.abonnement.palier1Feature4"),
-        t("gestion.abonnement.palier1Feature5"),
-      ],
-    },
-    {
-      tier: "PALIER_2" as const,
-      name: t("gestion.abonnement.palier2Name"),
-      tagline: t("gestion.abonnement.palier2Tagline"),
-      features: [
-        t("gestion.abonnement.palier2Feature1"),
-        t("gestion.abonnement.palier2Feature2"),
-        t("gestion.abonnement.palier2Feature3"),
-        t("gestion.abonnement.palier2Feature4"),
-        t("gestion.abonnement.palier2Feature5"),
-        t("gestion.abonnement.palier2Feature6"),
-      ],
-    },
-  ];
+// The one and only Flux offer. The database still has a tier column (legacy
+// from the two-palier model) — every account is PALIER_2, which is the full
+// product.
+function offerFeatures(t: TFunction) {
+  return [1, 2, 3, 4, 5, 6, 7, 8].map((n) => t(`gestion.abonnement.offerFeature${n}`));
 }
 
 export default async function AbonnementPage() {
@@ -105,7 +82,7 @@ export default async function AbonnementPage() {
       {isPaying && subscription.currentPeriodEnd && (
         <div className="g-trial-banner">
           <span>
-            {subscription.tier === "PALIER_1" ? t("gestion.abonnement.palier1Name") : t("gestion.abonnement.palier2Name")} —{" "}
+            {t("gestion.abonnement.offerName")} —{" "}
             {subscription.billingInterval === "ANNUAL" ? t("gestion.abonnement.annualPlan") : t("gestion.abonnement.monthlyPlan")}{" "}
             {t("gestion.abonnement.activeRenewal", { date: formatDate(subscription.currentPeriodEnd, locale) })}
           </span>
@@ -116,10 +93,7 @@ export default async function AbonnementPage() {
         <div className="g-trial-banner">
           <span>
             {t("gestion.abonnement.pendingChoice", {
-              tier:
-                subscription.tier === "PALIER_1"
-                  ? t("gestion.abonnement.palier1Name")
-                  : t("gestion.abonnement.palier2Name"),
+              tier: t("gestion.abonnement.offerName"),
               interval: intervalLabel(subscription.billingInterval),
               price: subscription.priceAmount ?? "",
             })}
@@ -132,25 +106,20 @@ export default async function AbonnementPage() {
         <div className="g-hint">{t("gestion.abonnement.chooseTierHint")}</div>
 
         <div className="g-plan-grid">
-          {tiers(t).map(({ tier, name, tagline, features }) => {
-            const { monthly, annual } = TIER_PRICING[tier];
+          {(() => {
+            const { monthly, annual } = TIER_PRICING.PALIER_2;
             const offered = monthsOffered(monthly, annual);
-            const isCurrent = isPaying && subscription.tier === tier;
-            // A lapsed paying user's last plan reads as their pick for renewal.
-            const isChosen = (hasPendingChoice || isLapsed) && subscription.tier === tier;
+            const isChosen = hasPendingChoice || isLapsed;
 
             return (
-              <div
-                key={tier}
-                className={`g-plan-card ${tier === "PALIER_2" ? "g-plan-card--featured" : ""}`}
-              >
-                <h3>{name}</h3>
+              <div className="g-plan-card g-plan-card--featured">
+                <h3>{t("gestion.abonnement.offerName")}</h3>
                 <div className="g-plan-note" style={{ marginBottom: 10 }}>
-                  {tagline}
+                  {t("gestion.abonnement.offerTagline")}
                 </div>
 
                 <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px", display: "flex", flexDirection: "column", gap: 6 }}>
-                  {features.map((f) => (
+                  {offerFeatures(t).map((f) => (
                     <li key={f} style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: "0.85rem" }}>
                       <Check size={15} style={{ flexShrink: 0, marginTop: 2 }} />
                       <span>{f}</span>
@@ -164,17 +133,14 @@ export default async function AbonnementPage() {
                 <div className="g-plan-note">
                   {t("gestion.abonnement.orAnnual", { amount: annual, months: offered })}
                 </div>
+                <div className="g-plan-note">{t("gestion.abonnement.offerTrialNote")}</div>
 
-                {isCurrent ? (
+                {isPaying ? (
                   <span className="g-plan-current">
                     <Check size={15} /> {t("gestion.abonnement.currentPlan", {
                       interval: intervalLabel(subscription.billingInterval),
                     })}
                   </span>
-                ) : isPaying ? (
-                  <div className="g-plan-note" style={{ marginTop: 10 }}>
-                    {t("gestion.abonnement.changeAtRenewal")}
-                  </div>
                 ) : (
                   <>
                     {isChosen && (
@@ -186,24 +152,14 @@ export default async function AbonnementPage() {
                     )}
                     <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
                       <form action={chooseBillingPlan} style={{ flex: 1 }}>
-                        <input type="hidden" name="tier" value={tier} />
                         <input type="hidden" name="billingInterval" value="MONTHLY" />
-                        <button
-                          type="submit"
-                          className={tier === "PALIER_2" ? "g-btn" : "g-btn secondary"}
-                          style={{ width: "100%" }}
-                        >
+                        <button type="submit" className="g-btn" style={{ width: "100%" }}>
                           {t("gestion.abonnement.monthly")}
                         </button>
                       </form>
                       <form action={chooseBillingPlan} style={{ flex: 1 }}>
-                        <input type="hidden" name="tier" value={tier} />
                         <input type="hidden" name="billingInterval" value="ANNUAL" />
-                        <button
-                          type="submit"
-                          className={tier === "PALIER_2" ? "g-btn" : "g-btn secondary"}
-                          style={{ width: "100%" }}
-                        >
+                        <button type="submit" className="g-btn" style={{ width: "100%" }}>
                           {t("gestion.abonnement.annual")}
                         </button>
                       </form>
@@ -212,7 +168,7 @@ export default async function AbonnementPage() {
                 )}
               </div>
             );
-          })}
+          })()}
         </div>
       </div>
     </>

@@ -28,31 +28,19 @@ function defaultBlocks() {
       content: {
         offers: [
           {
-            name: "Palier 1",
-            price: `${TIER_PRICING.PALIER_1.monthly} DT/mois`,
-            features: [
-              "Saisie rapide d'une vente",
-              "Dépenses avec bascule pro/perso",
-              "Le chiffre du mois : ce que vous gagnez vraiment",
-              "1 mois d'essai gratuit",
-            ],
-            ctaLabel: "Essayer gratuitement",
-          },
-          {
-            name: "Palier 2",
+            name: "Flux",
             price: `${TIER_PRICING.PALIER_2.monthly} DT/mois`,
             features: [
-              "Tout le Palier 1",
-              "Tableau de bord complet et analyse sur l'année",
-              "Suivi des impayés, du stock et des commandes",
-              "1 mois d'essai gratuit",
+              "Un tableau de bord complet : tous tes chiffres clés réunis sur un seul écran",
+              "Ton vrai bénéfice chaque mois : ce qu'il te reste vraiment, une fois tout payé",
+              "Une vente notée en quelques secondes, depuis ton téléphone, même en plein rush",
+              "Zéro impayé oublié : vois qui te doit de l'argent et depuis combien de jours",
+              "Ton stock te prévient avant la rupture, pour ne plus perdre une seule vente",
+              "La marge de chacun de tes produits : sache lesquels t'enrichissent vraiment",
+              "Pro et perso bien séparés : ton argent ne se mélange plus",
+              "Ton objectif du mois et ton année en un coup d'œil : vois si tu avances",
+              "15 jours d'essai gratuit, sans carte bancaire",
             ],
-            ctaLabel: "Essayer gratuitement",
-          },
-          {
-            name: "Palier 3",
-            price: "Bientôt",
-            features: ["À compléter"],
             ctaLabel: "Essayer gratuitement",
           },
         ],

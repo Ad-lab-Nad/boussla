@@ -14,7 +14,7 @@ const MESSAGES: Record<Locale, { subject: string; lines: string[]; signature: st
     lines: [
       "Bonjour,",
       "Bienvenue sur Flux ! Je suis Nada, la fondatrice.",
-      "Ton mois gratuit commence aujourd'hui : tu as accès à tout.",
+      "Tes 15 jours gratuits commencent aujourd'hui : tu as accès à tout.",
       "Pour bien démarrer, ajoute 2 ou 3 produits, puis ta première vente : Flux calcule tout seul ton vrai bénéfice.",
       `Si tu veux, je t'aide à le faire en 10 minutes sur WhatsApp : ${WHATSAPP}`,
       "Ou réponds simplement à cet e-mail.",
@@ -27,7 +27,7 @@ const MESSAGES: Record<Locale, { subject: string; lines: string[]; signature: st
     lines: [
       "عسلامة،",
       "مرحبا بيك في Flux! أنا ندى، اللي عملت التطبيق.",
-      "الشهر المجاني متاعك يبدا اليوم: عندك كل شي.",
+      "الـ15 يوم المجانية متاعك تبدا اليوم: عندك كل شي.",
       "باش تبدا مليح، زيد 2 ولا 3 منتجات، وبعد أوّل بيعة: Flux يحسبلك الربح الحقيقي وحدو.",
       `إذا تحب، نعاونك تعملها في 10 دقايق على واتساب: ${WHATSAPP}`,
       "ولا جاوبني على هالإيميل.",
@@ -40,7 +40,7 @@ const MESSAGES: Record<Locale, { subject: string; lines: string[]; signature: st
     lines: [
       "Hello,",
       "Welcome to Flux! I'm Nada, the founder.",
-      "Your free month starts today: you have access to everything.",
+      "Your 15 free days start today: you have access to everything.",
       "To get started, add 2 or 3 products, then your first sale: Flux works out your real profit on its own.",
       `If you like, I'll help you do it in 10 minutes on WhatsApp: ${WHATSAPP}`,
       "Or just reply to this email.",

@@ -20,7 +20,7 @@ export function HeroSection({ content }: { content: HeroContent }) {
         </Link>
         <span className="l-trial-pill">
           <CheckCircle2 />
-          1 mois gratuit, sans carte bancaire requise
+          15 jours gratuits, sans carte bancaire requise
         </span>
       </div>
     </section>

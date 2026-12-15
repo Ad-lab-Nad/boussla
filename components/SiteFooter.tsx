@@ -30,7 +30,7 @@ const COLUMNS = [
     links: [
       { href: "/#fonctionnalites", label: "Fonctionnalités" },
       { href: "/#tarifs", label: "Tarifs" },
-      { href: "/signup", label: "Essai gratuit 1 mois" },
+      { href: "/signup", label: "Essai gratuit 15 jours" },
       { href: "/login", label: "Se connecter" },
     ],
   },

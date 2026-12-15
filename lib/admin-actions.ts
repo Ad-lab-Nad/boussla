@@ -26,7 +26,8 @@ function paymentOrderData(params: {
   date: Date;
 }) {
   const { businessId, email, tier, billingInterval, amount, date } = params;
-  const tierLabel = tier === "PALIER_1" ? "Palier 1" : "Palier 2";
+  void tier;
+  const tierLabel = "Abonnement Flux";
   const intervalLabel = billingInterval === "ANNUAL" ? "annuel" : "mensuel";
   return {
     businessId,
@@ -65,7 +66,7 @@ export async function markPaymentReceived(formData: FormData) {
   await requireAdmin();
 
   const userId = String(formData.get("userId") ?? "").trim();
-  const tier: SubscriptionTier = formData.get("tier") === "PALIER_1" ? "PALIER_1" : "PALIER_2";
+  const tier: SubscriptionTier = "PALIER_2"; // single offer — see lib/pricing.ts
   const billingInterval: BillingInterval =
     formData.get("billingInterval") === "ANNUAL" ? "ANNUAL" : "MONTHLY";
   const user = await prisma.user.findUnique({ where: { id: userId } });

@@ -23,7 +23,9 @@ import { hasActiveAccess } from "@/lib/subscription-access";
  */
 export async function chooseBillingPlan(formData: FormData) {
   const user = await getCurrentUser();
-  const tier = formData.get("tier") === "PALIER_1" ? "PALIER_1" : "PALIER_2";
+  // One offer only: the tier column is a leftover of the two-palier model
+  // and is always PALIER_2 (the full product).
+  const tier = "PALIER_2" as const;
   const billingInterval = formData.get("billingInterval") === "ANNUAL" ? "ANNUAL" : "MONTHLY";
 
   const subscription = await getOrCreateSubscription(user.id);
