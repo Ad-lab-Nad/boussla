@@ -11,8 +11,8 @@ import { WhatsAppHelpLink } from "@/components/auth/WhatsAppHelpLink";
 // and a longer form lost them: just phone-or-email + password (the eye toggle
 // replaces a confirmation field) and an optional consent box. The tier
 // picked on the landing page (?plan=) is still recorded; otherwise it's
-// chosen later on the Abonnement page. Launch is Produits-only (the
-// Services mode is built but hidden), hence the fixed activityType.
+// chosen later on the Abonnement page. The activity type (Produits or
+// Services) is a single preselected tap at the top.
 /** Anonymous step of the form, for /admin/visites ("où ça bloque"). */
 function track(event: "started" | "submitted" | "client_invalid", detail?: string) {
   const body = JSON.stringify({ event, detail });
@@ -42,6 +42,17 @@ export function SignupForm({ plan }: { plan: "palier1" | "palier2" | null }) {
   // resets uncontrolled fields).
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  // A form action resets the form after a failed submit, which flipped
+  // "Services" back to "Produits" silently. The value therefore lives in state
+  // and in a hidden input (untouched by the reset); the visible radios are
+  // remounted after each result so they show the state again.
+  const [activityType, setActivityType] = useState<"PRODUCTS" | "SERVICES">("PRODUCTS");
+  const [radioKey, setRadioKey] = useState(0);
+  const [seenState, setSeenState] = useState(state);
+  if (state !== seenState) {
+    setSeenState(state);
+    setRadioKey((k) => k + 1);
+  }
   const started = useRef(false);
   // One report per field and reason per visit — the browser fires
   // `invalid` for every bad field each time the button is pressed.
@@ -75,8 +86,34 @@ export function SignupForm({ plan }: { plan: "palier1" | "palier2" | null }) {
       {/* Account created, pending email confirmation. */}
       {state?.success && <MetaPixelEvent event="CompleteRegistration" />}
 
-      <input type="hidden" name="activityType" value="PRODUCTS" />
       {plan && <input type="hidden" name="plan" value={plan} />}
+
+      {/* One tap, preselected: a shop (default) or a service business. Decides
+          the wording of the whole app (see lib/i18n/translate.ts). */}
+      <input type="hidden" name="activityType" value={activityType} />
+      <fieldset className="g-activity-choice" key={radioKey}>
+        <legend>{t("auth.signup.activityLabel")}</legend>
+        <label>
+          <input
+            type="radio"
+            name="activityTypeChoice"
+            value="PRODUCTS"
+            checked={activityType === "PRODUCTS"}
+            onChange={() => setActivityType("PRODUCTS")}
+          />
+          <span>{t("auth.signup.activityProducts")}</span>
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="activityTypeChoice"
+            value="SERVICES"
+            checked={activityType === "SERVICES"}
+            onChange={() => setActivityType("SERVICES")}
+          />
+          <span>{t("auth.signup.activityServices")}</span>
+        </label>
+      </fieldset>
 
       <div className="g-field">
 <label htmlFor="signup-identifier">{t("auth.fields.identifier")}</label>

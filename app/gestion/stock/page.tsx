@@ -14,7 +14,7 @@ import {
   updateStockUsage,
 } from "@/lib/gestion/actions";
 import { fmt, fmtNumber, todayStr } from "@/lib/gestion/format";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import { ConfirmSubmitButton } from "@/components/gestion/ConfirmSubmitButton";
 import { EditStockItemButton } from "@/components/gestion/EditStockItemButton";
 import { EditStockPurchaseButton } from "@/components/gestion/EditStockPurchaseButton";
@@ -22,7 +22,7 @@ import { EditStockUsageButton } from "@/components/gestion/EditStockUsageButton"
 
 export default async function StockPage() {
   await requirePalier2Page();
-  const { t } = await getServerT();
+  const { t } = await getGestionT();
   const business = await getCurrentBusiness();
   const [stockItems, purchases, usages] = await Promise.all([
     getStockItems(business.id),

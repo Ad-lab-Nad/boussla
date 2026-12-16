@@ -10,13 +10,13 @@ import {
 } from "@/lib/gestion/actions";
 import { todayStr } from "@/lib/gestion/format";
 import { fmtQty } from "@/lib/gestion/product-units";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import { ConfirmSubmitButton } from "@/components/gestion/ConfirmSubmitButton";
 import { EditProductionBatchButton } from "@/components/gestion/EditProductionBatchButton";
 
 export default async function ProduitsFinisPage() {
   await requirePalier2Page();
-  const { t } = await getServerT();
+  const { t } = await getGestionT();
   const business = await getCurrentBusiness();
   const [products, batches, finishedStock] = await Promise.all([
     getProducts(business.id),

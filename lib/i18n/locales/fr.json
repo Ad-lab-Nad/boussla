@@ -536,7 +536,10 @@
       "later": "Je choisirai plus tard",
       "laterHint": "Accès complet pendant l'essai",
       "help": "Besoin d'aide ? Écris-moi sur WhatsApp",
-      "helpMessage": "Bonjour, je veux essayer Flux mais j'ai une question."
+      "helpMessage": "Bonjour, je veux essayer Flux mais j'ai une question.",
+      "activityLabel": "Tu vends…",
+      "activityProducts": "Des produits",
+      "activityServices": "Des services"
     },
     "login": {
       "title": "Connexion",
@@ -602,6 +605,68 @@
       "signupCheckEmail": "Compte créé ! Vérifie ta boîte mail (et les spams) pour confirmer ton adresse, puis connecte-toi.",
       "resetSent": "Si un compte existe pour cet email, un lien de réinitialisation vient d'être envoyé.",
       "feedbackSent": "Merci, ton message a bien été envoyé."
+    }
+  },
+  "services": {
+    "gestion": {
+      "dashboard": {
+        "revenue": "Chiffre d'affaires",
+        "realCost": "Coût des prestations",
+        "cashFlow": "Encaissé ce mois",
+        "unpaidAmount": "À encaisser",
+        "ordersInProgress": "Prestations en cours",
+        "ordersReturned": "Prestations annulées",
+        "revenueEvolutionHint": "Chiffre d'affaires et bénéfice net réel, 6 derniers mois.",
+        "topProducts": "Prestations les plus vendues",
+        "topProductsHint": "Classées par quantité réalisée ce mois-ci.",
+        "noDeliveredOrders": "Aucune prestation réalisée ce mois-ci.",
+        "productsDetailTitle": "Détail des prestations de ce mois",
+        "productColumn": "Prestation",
+        "quantityDeliveredColumn": "Quantité réalisée",
+        "goal": {
+          "remainingMessage": "Il te reste {amount} à facturer pour atteindre l'objectif.",
+          "paceUnitsOne": " — environ {units} prestation/jour pour y arriver, au prix moyen de ton catalogue.",
+          "paceUnitsOther": " — environ {units} prestations/jour pour y arriver, au prix moyen de ton catalogue.",
+          "paceNoData": " — ajoute des prestations à ton catalogue pour une estimation par jour."
+        }
+      },
+      "commandes": {
+        "statusDelivered": "Réalisée",
+        "statusReturned": "Annulée",
+        "paymentPaid": "Encaissé",
+        "paymentUnpaid": "Non encaissé",
+        "unpaidDeliveredTitle": "Réalisées non encaissées",
+        "unpaidDeliveredHint": "En attente d'encaissement — pense à relancer ces clients.",
+        "daysSinceColumn": "Jours depuis la prestation",
+        "markPaidButton": "Marquer encaissée",
+        "deliveredClientHint": "Une fois la prestation réalisée, le client est ajouté tout seul à la page Clients.",
+        "advanceCoversAll": "L'avance couvre toute la vente : elle sera marquée « Encaissé ».",
+        "emptyForMethod": "Aucune vente pour ce moyen de paiement.",
+        "editSnapshotHint": "Les prix et coûts des lignes sont repris depuis le catalogue au moment de l'enregistrement — les autres ventes ne sont pas affectées."
+      },
+      "abonnement": {
+        "offerFeature3": "Une prestation notée en quelques secondes, depuis ton téléphone, même chez le client",
+        "offerFeature5": "Tes prestations les plus rentables en un coup d'œil : concentre-toi sur celles qui paient vraiment",
+        "offerFeature6": "La marge de chacune de tes prestations : sache lesquelles te rapportent vraiment"
+      },
+      "charts": {
+        "revenueLivree": "CA (réalisé)"
+      },
+      "analyse": {
+        "trendHint": "CA (réalisé), dépenses et bénéfice net réel, mois par mois.",
+        "revenueColumn": "CA réalisé"
+      },
+      "week": {
+        "sales": "Prestations réalisées"
+      },
+      "produits": {
+        "priceExampleDinar": "Ex. : 80,500 pour une prestation à 80 dinars 500",
+        "priceExampleMillime": "Ex. : 80500 pour une prestation à 80 dinars 500 — enregistré comme 80,500 DT",
+        "millimesWarning": "Tu voulais dire {dt} DT ({typed} millimes) ? Par exemple, une prestation à 80 dinars 500 s'écrit 80,500 en dinars."
+      },
+      "clients": {
+        "totalDueHint": "Total dû = créances non réglées + prestations réalisées pas encore encaissées."
+      }
     }
   }
 }

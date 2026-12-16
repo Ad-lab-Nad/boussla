@@ -195,3 +195,12 @@
 .g-auth-help:hover {
   background: color-mix(in srgb, #25d366 18%, transparent);
 }
+
+/* Signup: "Tu vends… Des produits / Des services" — two side-by-side choices. */
+.g-activity-choice { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-activity-choice legend { grid-column: 1 / -1; padding: 0; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; }
+.g-activity-choice label { position: relative; cursor: pointer; }
+.g-activity-choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.g-activity-choice span { display: block; text-align: center; padding: 11px 12px; border: 1.5px solid var(--g-border, #d6dbe4); border-radius: 12px; font-weight: 600; background: #fff; }
+.g-activity-choice input:checked + span { border-color: #2a78d6; background: #eaf2fd; color: #16407a; }
+.g-activity-choice input:focus-visible + span { outline: 2px solid #2a78d6; outline-offset: 2px; }

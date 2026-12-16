@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, dirFor, isLocale, type Locale } from "@/lib/i18n/config";
-import { createTranslator, type TFunction } from "@/lib/i18n/translate";
+import { createTranslator, type TFunction, type Vocabulary } from "@/lib/i18n/translate";
 
 /**
  * Server-only locale read. No client-side phone-language detection happens
@@ -14,7 +14,9 @@ export async function getServerLocale(): Promise<Locale> {
   return isLocale(raw) ? raw : DEFAULT_LOCALE;
 }
 
-export async function getServerT(): Promise<{ t: TFunction; locale: Locale; dir: "ltr" | "rtl" }> {
+export async function getServerT(
+  vocabulary: Vocabulary = "default"
+): Promise<{ t: TFunction; locale: Locale; dir: "ltr" | "rtl" }> {
   const locale = await getServerLocale();
-  return { t: createTranslator(locale), locale, dir: dirFor(locale) };
+  return { t: createTranslator(locale, vocabulary), locale, dir: dirFor(locale) };
 }

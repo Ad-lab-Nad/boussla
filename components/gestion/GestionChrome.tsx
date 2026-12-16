@@ -86,7 +86,7 @@ export function GestionChrome({
   initialLocale?: Locale;
 }) {
   return (
-    <LocaleProvider mirrorLayout initialLocale={initialLocale}>
+    <LocaleProvider mirrorLayout initialLocale={initialLocale} vocabulary={activityType === "SERVICES" ? "services" : "default"}>
       <GestionChromeInner
         userEmail={userEmail}
         activityType={activityType}

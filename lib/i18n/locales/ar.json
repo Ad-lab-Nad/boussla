@@ -536,7 +536,10 @@
       "later": "نختار من بعد",
       "laterHint": "كلّ شي متوفّر في التجربة",
       "help": "تحب نعاونك؟ ابعثلي على واتساب",
-      "helpMessage": "عسلامة، نحب نجرّب Flux أما عندي سؤال."
+      "helpMessage": "عسلامة، نحب نجرّب Flux أما عندي سؤال.",
+      "activityLabel": "تبيع…",
+      "activityProducts": "منتجات",
+      "activityServices": "خدمات"
     },
     "login": {
       "title": "الدخول",
@@ -602,6 +605,68 @@
       "signupCheckEmail": "الحساب تعمل! شوف البريد متاعك (والسبام) باش تأكّد الإيميل، ومن بعد ادخل.",
       "resetSent": "إذا فما حساب بالإيميل هذا، بعثنالك رابط باش تبدّل كلمة السر.",
       "feedbackSent": "يعيشك، الميساج متاعك وصل."
+    }
+  },
+  "services": {
+    "gestion": {
+      "dashboard": {
+        "revenue": "رقم الأعمال",
+        "realCost": "تكلفة الخدمات",
+        "cashFlow": "المقبوض هذا الشهر",
+        "unpaidAmount": "المبالغ المنتظر تحصيلها",
+        "ordersInProgress": "خدمات قيد التنفيذ",
+        "ordersReturned": "خدمات ملغاة",
+        "revenueEvolutionHint": "رقم الأعمال والربح الصافي الحقيقي، آخر 6 أشهر.",
+        "topProducts": "الخدمات الأكثر مبيعًا",
+        "topProductsHint": "مرتبة حسب الكمية المنجزة هذا الشهر.",
+        "noDeliveredOrders": "لا توجد خدمات منجزة هذا الشهر.",
+        "productsDetailTitle": "تفاصيل خدمات هذا الشهر",
+        "productColumn": "الخدمة",
+        "quantityDeliveredColumn": "الكمية المنجزة",
+        "goal": {
+          "remainingMessage": "بقي لك {amount} للفوترة لبلوغ الهدف.",
+          "paceUnitsOne": " — حوالي {units} خدمة في اليوم للوصول، بالسعر المتوسط لقائمتك.",
+          "paceUnitsOther": " — حوالي {units} خدمات في اليوم للوصول، بالسعر المتوسط لقائمتك.",
+          "paceNoData": " — أضف خدمات إلى قائمتك للحصول على تقدير يومي."
+        }
+      },
+      "commandes": {
+        "statusDelivered": "منجزة",
+        "statusReturned": "ملغاة",
+        "paymentPaid": "مقبوض",
+        "paymentUnpaid": "غير مقبوض",
+        "unpaidDeliveredTitle": "منجزة وغير مقبوضة",
+        "unpaidDeliveredHint": "في انتظار القبض — تذكّر متابعة هؤلاء الحرفاء.",
+        "daysSinceColumn": "الأيام منذ إنجاز الخدمة",
+        "markPaidButton": "تحديد كمقبوضة",
+        "deliveredClientHint": "بعد إنجاز الخدمة، يُضاف الحريف تلقائيًا إلى صفحة الحرفاء.",
+        "advanceCoversAll": "المقدَّم يغطي كامل البيع: سيُعلَّم «مقبوض».",
+        "emptyForMethod": "لا توجد مبيعات بهذه الطريقة في الدفع.",
+        "editSnapshotHint": "أسعار وتكاليف البنود تُؤخذ من القائمة عند الحفظ — المبيعات الأخرى لا تتأثر."
+      },
+      "abonnement": {
+        "offerFeature3": "خدمة تتسجّل في ثوانٍ من هاتفك، حتى عند الحريف",
+        "offerFeature5": "خدماتك الأكثر ربحًا في نظرة واحدة: ركّز على التي تدفع فعلاً",
+        "offerFeature6": "هامش الربح لكل خدمة: اعرف أيّها يُدرّ عليك فعلاً"
+      },
+      "charts": {
+        "revenueLivree": "رقم الأعمال (المنجَز)"
+      },
+      "analyse": {
+        "trendHint": "رقم الأعمال (المنجَز)، المصاريف والربح الصافي الحقيقي، شهرًا بشهر.",
+        "revenueColumn": "رقم الأعمال المنجَز"
+      },
+      "week": {
+        "sales": "خدمات منجَزة"
+      },
+      "produits": {
+        "priceExampleDinar": "مثال: 80,500 لخدمة بـ 80 دينارًا و500 مليم",
+        "priceExampleMillime": "مثال: 80500 لخدمة بـ 80 دينارًا و500 مليم — تُسجَّل 80,500 د.ت",
+        "millimesWarning": "هل تقصد {dt} د.ت ({typed} مليم)؟ مثلًا، خدمة بـ 80 دينارًا و500 مليم تُكتب 80,500 بالدينار."
+      },
+      "clients": {
+        "totalDueHint": "المجموع = الديون غير المسدَّدة + الخدمات المنجَزة غير المحصَّلة بعد."
+      }
     }
   }
 }

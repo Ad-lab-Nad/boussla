@@ -5,7 +5,7 @@ import { requirePalier2Page } from "@/lib/subscription-access";
 import { getProducts } from "@/lib/gestion/queries";
 import { createProduct, deleteProduct, updateProduct } from "@/lib/gestion/actions";
 import { sellUnitLabels, sellUnitOptions, fmtPrice } from "@/lib/gestion/product-units";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import { ConfirmSubmitButton } from "@/components/gestion/ConfirmSubmitButton";
 import { ImportProductsButton } from "@/components/gestion/ImportProductsButton";
 import { EditProductButton } from "@/components/gestion/EditProductButton";
@@ -13,7 +13,7 @@ import { PriceFields } from "@/components/gestion/PriceFields";
 
 export default async function ProduitsPage() {
   await requirePalier2Page();
-  const { t } = await getServerT();
+  const { t } = await getGestionT();
   const user = await getCurrentUser();
   const business = await getCurrentBusiness();
   const products = await getProducts(business.id);

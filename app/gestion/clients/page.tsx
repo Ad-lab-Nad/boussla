@@ -14,7 +14,7 @@ import {
 } from "@/lib/gestion/actions";
 import { describeReceivable } from "@/lib/gestion/calculations";
 import { fmt, todayStr } from "@/lib/gestion/format";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import { ConfirmSubmitButton } from "@/components/gestion/ConfirmSubmitButton";
 import { EditClientButton } from "@/components/gestion/EditClientButton";
 import { EditReceivableButton } from "@/components/gestion/EditReceivableButton";
@@ -22,7 +22,7 @@ import { WhatsAppReminder } from "@/components/gestion/WhatsAppReminder";
 
 export default async function ClientsPage() {
   await requirePalier2Page();
-  const { t } = await getServerT();
+  const { t } = await getGestionT();
   const business = await getCurrentBusiness();
   const [clients, receivables, unpaidOrders] = await Promise.all([
     getClients(business.id),

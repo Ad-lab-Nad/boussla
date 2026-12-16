@@ -536,7 +536,10 @@
       "later": "I'll choose later",
       "laterHint": "Full access during the trial",
       "help": "Need help? Message me on WhatsApp",
-      "helpMessage": "Hello, I'd like to try Flux but I have a question."
+      "helpMessage": "Hello, I'd like to try Flux but I have a question.",
+      "activityLabel": "You sell…",
+      "activityProducts": "Products",
+      "activityServices": "Services"
     },
     "login": {
       "title": "Log in",
@@ -602,6 +605,68 @@
       "signupCheckEmail": "Account created! Check your inbox (and spam) to confirm your address, then log in.",
       "resetSent": "If an account exists for this email, a reset link has just been sent.",
       "feedbackSent": "Thanks, your message has been sent."
+    }
+  },
+  "services": {
+    "gestion": {
+      "dashboard": {
+        "revenue": "Revenue",
+        "realCost": "Cost of services",
+        "cashFlow": "Collected this month",
+        "unpaidAmount": "To collect",
+        "ordersInProgress": "Services in progress",
+        "ordersReturned": "Services cancelled",
+        "revenueEvolutionHint": "Revenue and real net profit, last 6 months.",
+        "topProducts": "Best-selling services",
+        "topProductsHint": "Ranked by quantity performed this month.",
+        "noDeliveredOrders": "No service performed this month.",
+        "productsDetailTitle": "This month's services in detail",
+        "productColumn": "Service",
+        "quantityDeliveredColumn": "Quantity performed",
+        "goal": {
+          "remainingMessage": "You still have {amount} to invoice to reach the goal.",
+          "paceUnitsOne": " — about {units} service/day to get there, at your catalogue's average price.",
+          "paceUnitsOther": " — about {units} services/day to get there, at your catalogue's average price.",
+          "paceNoData": " — add services to your catalogue for a per-day estimate."
+        }
+      },
+      "commandes": {
+        "statusDelivered": "Performed",
+        "statusReturned": "Cancelled",
+        "paymentPaid": "Collected",
+        "paymentUnpaid": "Not collected",
+        "unpaidDeliveredTitle": "Performed, not collected",
+        "unpaidDeliveredHint": "Waiting to be collected — remember to follow up with these clients.",
+        "daysSinceColumn": "Days since the service",
+        "markPaidButton": "Mark as collected",
+        "deliveredClientHint": "Once the service is performed, the client is added to the Clients page automatically.",
+        "advanceCoversAll": "The advance covers the whole sale: it will be marked “Collected”.",
+        "emptyForMethod": "No sale for this payment method.",
+        "editSnapshotHint": "Line prices and costs are taken from the catalogue when you save — other sales are not affected."
+      },
+      "abonnement": {
+        "offerFeature3": "A service logged in seconds from your phone, even at the client's",
+        "offerFeature5": "Your most profitable services at a glance: focus on the ones that really pay",
+        "offerFeature6": "The margin on each of your services: know which ones really make you money"
+      },
+      "charts": {
+        "revenueLivree": "Revenue (completed)"
+      },
+      "analyse": {
+        "trendHint": "Revenue (completed), expenses and real net profit, month by month.",
+        "revenueColumn": "Revenue (completed)"
+      },
+      "week": {
+        "sales": "Completed services"
+      },
+      "produits": {
+        "priceExampleDinar": "E.g. 80.500 for a service at 80 dinars 500",
+        "priceExampleMillime": "E.g. 80500 for a service at 80 dinars 500 — saved as 80.500 DT",
+        "millimesWarning": "Did you mean {dt} DT ({typed} millimes)? For example, a service at 80 dinars 500 is written 80.500 in dinars."
+      },
+      "clients": {
+        "totalDueHint": "Total due = unsettled receivables + completed services not collected yet."
+      }
     }
   }
 }

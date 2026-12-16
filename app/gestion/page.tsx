@@ -12,7 +12,7 @@ import { getCurrentUser } from "@/lib/current-user";
 import { getCurrentBusiness } from "@/lib/current-business";
 import { getOrCreateSubscription } from "@/lib/subscription";
 import { canAccessPalier2 } from "@/lib/subscription-access";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import {
   getAverageSellPrice,
   getAvailableMonthKeys,
@@ -55,7 +55,7 @@ export default async function DashboardPage({
 }) {
   const { month: requestedMonth } = await searchParams;
 
-  const { t, locale } = await getServerT();
+  const { t, locale } = await getGestionT();
   const user = await getCurrentUser();
   const business = await getCurrentBusiness();
   const subscription = await getOrCreateSubscription(user.id);
@@ -235,35 +235,37 @@ export default async function DashboardPage({
         )}
       </div>
 
-      <div className="g-card">
-        <h2>{t("gestion.dashboard.stockAlertsTitle")}</h2>
-        {stockAlerts.length === 0 && productAlerts.length === 0 ? (
-          <div className="g-empty">{t("gestion.dashboard.noStockAlerts")}</div>
-        ) : (
-          stockAlerts.map(({ item, remaining }) => (
-            <div className="g-alert-row" key={item.id}>
+      {user.activityType !== "SERVICES" && (
+        <div className="g-card">
+          <h2>{t("gestion.dashboard.stockAlertsTitle")}</h2>
+          {stockAlerts.length === 0 && productAlerts.length === 0 ? (
+            <div className="g-empty">{t("gestion.dashboard.noStockAlerts")}</div>
+          ) : (
+            stockAlerts.map(({ item, remaining }) => (
+              <div className="g-alert-row" key={item.id}>
+                <span className="g-alert-row__icon">
+                  <AlertTriangle />
+                </span>
+                <span className="g-alert-row__name">{item.name}</span>
+                <span className="num g-alert-row__value">
+                  {t("gestion.dashboard.remainingUnits", { quantity: fmtNumber(remaining), unit: item.unit })}
+                </span>
+              </div>
+            ))
+          )}
+          {productAlerts.map(({ product, available }) => (
+            <div className="g-alert-row" key={product.id}>
               <span className="g-alert-row__icon">
                 <AlertTriangle />
               </span>
-              <span className="g-alert-row__name">{item.name}</span>
+              <span className="g-alert-row__name">{product.name}</span>
               <span className="num g-alert-row__value">
-                {t("gestion.dashboard.remainingUnits", { quantity: fmtNumber(remaining), unit: item.unit })}
+                {t("gestion.dashboard.productAvailable", { quantity: fmtQty(available, product.sellUnit) })}
               </span>
             </div>
-          ))
-        )}
-        {productAlerts.map(({ product, available }) => (
-          <div className="g-alert-row" key={product.id}>
-            <span className="g-alert-row__icon">
-              <AlertTriangle />
-            </span>
-            <span className="g-alert-row__name">{product.name}</span>
-            <span className="num g-alert-row__value">
-              {t("gestion.dashboard.productAvailable", { quantity: fmtQty(available, product.sellUnit) })}
-            </span>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }

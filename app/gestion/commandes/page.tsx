@@ -15,7 +15,7 @@ import {
 } from "@/lib/gestion/actions";
 import { fmt, todayStr } from "@/lib/gestion/format";
 import { fmtQty } from "@/lib/gestion/product-units";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import type { TFunction } from "@/lib/i18n/translate";
 import { ConfirmSubmitButton } from "@/components/gestion/ConfirmSubmitButton";
 import { AutoSubmitSelect } from "@/components/gestion/AutoSubmitSelect";
@@ -93,7 +93,7 @@ export default async function CommandesPage({
   // for a sale that's delivered and paid on the spot.
   const { method, rapide } = await searchParams;
   const quick = rapide === "1";
-  const { t } = await getServerT();
+  const { t } = await getGestionT();
   const user = await getCurrentUser();
   const business = await getCurrentBusiness();
   const subscription = await getOrCreateSubscription(user.id);

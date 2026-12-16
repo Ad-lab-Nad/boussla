@@ -189,6 +189,8 @@ for fr, ar in [
      ">هدف الشهر والعام كامل في نظرة وحدة: شوف إذا قاعد تتقدّم<"),
     (">Essayer gratuitement pendant 15 jours<", ">جرّب بلاش 15 يوم<"),
     (">Ou 390 TND par an&nbsp;: 2 mois offerts.<", ">ولا 390 د.ت في العام: شهرين بلاش.<"),
+    ("<b>Services</b> Vous vendez des services (agence, coach, artisan, salon…)&nbsp;? Choisissez «&nbsp;Services&nbsp;» à l'inscription&nbsp;: fluX parle de prestations et de clients à encaisser, sans stock.",
+     "<b>خدمات</b> تبيع خدمات (وكالة، كوتش، حرفي، صالون…)؟ اختار «خدمات» وقت التسجيل: fluX يحكي بالخدمات وبالحرفاء اللي لازم تقبض منهم، بلا سلعة."),
 ]:
     rep(fr, ar)
 

@@ -3,7 +3,7 @@ import { getCurrentUser } from "@/lib/current-user";
 import { getOrCreateSubscription, TIER_PRICING } from "@/lib/subscription";
 import { chooseBillingPlan } from "@/lib/subscription-actions";
 import { hasActiveAccess } from "@/lib/subscription-access";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import type { TFunction } from "@/lib/i18n/translate";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -25,7 +25,7 @@ function offerFeatures(t: TFunction) {
 }
 
 export default async function AbonnementPage() {
-  const { t, locale } = await getServerT();
+  const { t, locale } = await getGestionT();
   const user = await getCurrentUser();
   const subscription = await getOrCreateSubscription(user.id);
 

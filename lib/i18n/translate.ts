@@ -8,6 +8,12 @@ const DICTIONARIES: Record<Locale, Dictionary> = { fr, ar, en };
 
 export type TFunction = (key: string, params?: Record<string, string | number>) => string;
 
+/** Wording set. "services" swaps the commerce words (livré, coût réel, stock…)
+ * for service-business ones: a key like `gestion.dashboard.revenue` is looked
+ * up first as `services.gestion.dashboard.revenue` in the same locale, and
+ * falls back to the normal text when there's no override. */
+export type Vocabulary = "default" | "services";
+
 function readPath(dict: Dictionary, path: string): string | undefined {
   return path
     .split(".")
@@ -31,10 +37,18 @@ function interpolate(template: string, params?: Record<string, string | number>)
 /** One translator per locale, resolving a key against that locale's
  * dictionary and falling back to fr then to the raw key. Shared by both the
  * client LocaleProvider and the server-side getServerT(). */
-export function createTranslator(locale: Locale): TFunction {
+export function createTranslator(locale: Locale, vocabulary: Vocabulary = "default"): TFunction {
   const dict = DICTIONARIES[locale];
   const fallback = DICTIONARIES[DEFAULT_LOCALE];
-  return (key, params) => interpolate(readPath(dict, key) ?? readPath(fallback, key) ?? key, params);
+  const overlay = vocabulary === "services";
+  return (key, params) =>
+    interpolate(
+      (overlay ? readPath(dict, `services.${key}`) : undefined) ??
+        readPath(dict, key) ??
+        readPath(fallback, key) ??
+        key,
+      params
+    );
 }
 
 /**

@@ -8,13 +8,13 @@ import { deleteExpense, updateExpense } from "@/lib/gestion/actions";
 import { fmt } from "@/lib/gestion/format";
 import { expenseCategoryLabels } from "@/lib/gestion/expense-categories";
 import { getReceiptSignedUrl } from "@/lib/gestion/receipts";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import { ConfirmSubmitButton } from "@/components/gestion/ConfirmSubmitButton";
 import { EditExpenseButton } from "@/components/gestion/EditExpenseButton";
 import { ExpenseQuickForm } from "@/components/gestion/ExpenseQuickForm";
 
 export default async function DepensesPage() {
-  const { t } = await getServerT();
+  const { t } = await getGestionT();
   const business = await getCurrentBusiness();
   const expenses = await getExpenses(business.id);
   // Palier 2 product sellers have a per-product cost and a Stock page, so a

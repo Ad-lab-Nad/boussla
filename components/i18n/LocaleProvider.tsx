@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExte
 import { useRouter } from "next/navigation";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, dirFor, isLocale, type Locale } from "@/lib/i18n/config";
 import { arabicFont } from "@/lib/i18n/fonts";
-import { createTranslator, type TFunction } from "@/lib/i18n/translate";
+import { createTranslator, type TFunction, type Vocabulary } from "@/lib/i18n/translate";
 
 function detectBrowserLocale(): Locale {
   const candidates = navigator.languages && navigator.languages.length > 0 ? navigator.languages : [navigator.language];
@@ -64,8 +64,11 @@ export function LocaleProvider({
   children,
   mirrorLayout = false,
   initialLocale,
+  vocabulary = "default",
 }: {
   children: ReactNode;
+  /** Wording set — "services" for service-business accounts. */
+  vocabulary?: Vocabulary;
   /**
    * Whether to actually flip the DOM to `dir="rtl"`/swap the Arabic font for
    * this subtree. Defaults to false so untranslated content never mirrors
@@ -86,7 +89,7 @@ export function LocaleProvider({
   const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const dir = mirrorLayout ? dirFor(locale) : "ltr";
 
-  const t = useMemo(() => createTranslator(locale), [locale]);
+  const t = useMemo(() => createTranslator(locale, vocabulary), [locale, vocabulary]);
 
   // Server Components (page titles, table headers, hints...) translate from
   // the cookie at render time (getServerT). Whenever the client's locale

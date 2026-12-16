@@ -10,7 +10,7 @@ import {
 } from "@/lib/gestion/queries";
 import { fmt, monthLabel, monthKeyFromDateStr, todayStr } from "@/lib/gestion/format";
 import { fmtQty } from "@/lib/gestion/product-units";
-import { getServerT } from "@/lib/i18n/server";
+import { getGestionT } from "@/lib/i18n/gestion";
 import type { TFunction } from "@/lib/i18n/translate";
 import { AutoSubmitSelect } from "@/components/gestion/AutoSubmitSelect";
 import { AnalysisTrendChart } from "@/components/gestion/AnalysisTrendChart";
@@ -32,7 +32,7 @@ export default async function AnalysePage({
   searchParams: Promise<{ period?: string; month?: string }>;
 }) {
   await requirePalier2Page();
-  const { t, locale } = await getServerT();
+  const { t, locale } = await getGestionT();
   const { period: rawPeriod, month: rawMonth } = await searchParams;
   const period: AnalysisPeriod = ["3", "6", "12", "all"].includes(rawPeriod ?? "")
     ? (rawPeriod as AnalysisPeriod)
