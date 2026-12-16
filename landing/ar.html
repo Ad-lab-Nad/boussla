@@ -230,6 +230,12 @@
   .plan li{ font-size:14.5px; color:var(--ink-soft); padding-left:24px; position:relative; }
   .plan li::before{ content:"✓"; position:absolute; left:0; color:var(--primary-dark); font-weight:700; }
   .plan .btn{ margin-top:8px; }
+  .plan-annual{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 14px; margin-top:4px; padding:14px 16px; border:1.5px dashed var(--accent); border-radius:var(--radius); background:var(--accent-soft); text-align:center; }
+  .plan-annual-label{ font-size:13.5px; color:var(--ink-soft); }
+  .plan-annual-price{ font-family:var(--serif); font-size:24px; font-weight:600; line-height:1.1; }
+  .plan-annual-price s{ font-size:17px; font-weight:500; color:var(--muted); margin-right:4px; }
+  .plan-annual-price span{ font-family:var(--sans); font-size:13px; font-weight:500; color:var(--muted); }
+  .plan-annual-save{ font-size:13px; font-weight:700; color:var(--cta-ink); background:var(--accent); padding:4px 10px; border-radius:999px; }
   .soon{ margin-top:22px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:16px 20px; border:1.5px dashed var(--border); border-radius:var(--radius); color:var(--ink-soft); font-size:14.5px; }
   .soon b{ font-family:var(--mono); font-size:11.5px; background:var(--primary-soft); color:var(--primary-dark); padding:3px 9px; border-radius:999px; }
 
@@ -595,7 +601,11 @@
             <li>هدف الشهر والعام كامل في نظرة وحدة: شوف إذا قاعد تتقدّم</li>
           </ul>
           <a class="btn btn-block" href="/signup?plan=palier2" data-cta="plan2"><svg aria-hidden="true"><use href="#i-go"/></svg>جرّب بلاش 15 يوم</a>
-          <p class="plan-desc" style="font-size:13.5px;text-align:center">ولا 390 د.ت في العام: شهرين بلاش.</p>
+          <div class="plan-annual">
+            <span class="plan-annual-label">ولا ادفع في العام</span>
+            <p class="plan-annual-price"><s>468 د.ت</s> <b>390 د.ت</b> <span>/ عام</span></p>
+            <span class="plan-annual-save">شهرين بلاش</span>
+          </div>
         </div>
       </div>
       <p class="soon"><b>خدمات</b> تبيع خدمات (وكالة، كوتش، حرفي، صالون…)؟ اختار «خدمات» وقت التسجيل: fluX يحكي بالخدمات وبالحرفاء اللي لازم تقبض منهم، بلا سلعة.</p>

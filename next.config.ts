@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     "/ar": ["./landing/ar.html"],
     "/adlab": ["./landing/adlab.html"],
     "/formation": ["./landing/formation.html"],
+    "/specialoffer": ["./landing/specialoffer.html"],
   },
 
   // Site layout: public landing at "/", the app under /gestion (dashboard),

@@ -43,7 +43,7 @@ function withTracker(html: string): string {
 
 export async function serveLanding(
   request: NextRequest,
-  fileName: "index.html" | "ar.html" | "adlab.html" | "formation.html",
+  fileName: "index.html" | "ar.html" | "adlab.html" | "formation.html" | "specialoffer.html",
   // stayForSignedIn: a page that isn't the app's front door (Ad Lab, the
   // training) —
   // signed-in visitors see it too instead of being sent to /gestion.

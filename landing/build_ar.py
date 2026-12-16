@@ -188,7 +188,9 @@ for fr, ar in [
     (">Votre objectif du mois et votre année en un coup d'œil&nbsp;: voyez si vous avancez<",
      ">هدف الشهر والعام كامل في نظرة وحدة: شوف إذا قاعد تتقدّم<"),
     (">Essayer gratuitement pendant 15 jours<", ">جرّب بلاش 15 يوم<"),
-    (">Ou 390 TND par an&nbsp;: 2 mois offerts.<", ">ولا 390 د.ت في العام: شهرين بلاش.<"),
+    (">Ou payez à l'année<", ">ولا ادفع في العام<"),
+    ("<s>468 TND</s> <b>390 TND</b> <span>/ an</span>", "<s>468 د.ت</s> <b>390 د.ت</b> <span>/ عام</span>"),
+    (">2 mois offerts<", ">شهرين بلاش<"),
     ("<b>Services</b> Vous vendez des services (agence, coach, artisan, salon…)&nbsp;? Choisissez «&nbsp;Services&nbsp;» à l'inscription&nbsp;: fluX parle de prestations et de clients à encaisser, sans stock.",
      "<b>خدمات</b> تبيع خدمات (وكالة، كوتش، حرفي، صالون…)؟ اختار «خدمات» وقت التسجيل: fluX يحكي بالخدمات وبالحرفاء اللي لازم تقبض منهم، بلا سلعة."),
 ]:
