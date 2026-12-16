@@ -499,7 +499,16 @@
       "FASHION": "Mode & accessoires",
       "BEAUTY": "Beauté & parfums",
       "SERVICES": "Services",
-      "OTHER": "Autre"
+      "OTHER": "Autre",
+      "COACHING": "Coaching & formation",
+      "MARKETING": "Marketing & communication",
+      "ARCHITECTURE": "Architecture & design",
+      "CONSULTING": "Conseil & gestion",
+      "IT": "Informatique & web",
+      "WELLNESS": "Beauté & bien-être",
+      "TRADES": "Bâtiment & artisans",
+      "EVENTS": "Événementiel",
+      "SERVICES_OTHER": "Autre service"
     },
     "contactEmail": {
       "title": "Reçois tes astuces par e-mail 📧",

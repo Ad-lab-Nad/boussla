@@ -1,4 +1,4 @@
-import { INDUSTRIES, normalizeIndustry } from "@/lib/industries";
+import { ALL_INDUSTRIES, normalizeIndustry } from "@/lib/industries";
 import type { UserActivity } from "@/lib/admin-activity";
 
 const INDUSTRY_LABELS: Record<string, string> = {
@@ -9,6 +9,15 @@ const INDUSTRY_LABELS: Record<string, string> = {
   BEAUTY: "Beauté & parfums",
   SERVICES: "Services",
   OTHER: "Autre",
+  COACHING: "Coaching & formation",
+  MARKETING: "Marketing & communication",
+  ARCHITECTURE: "Architecture & design",
+  CONSULTING: "Conseil & gestion",
+  IT: "Informatique & web",
+  WELLNESS: "Beauté & bien-être (services)",
+  TRADES: "Bâtiment & artisans",
+  EVENTS: "Événementiel",
+  SERVICES_OTHER: "Autre service",
 };
 const LOCALE_LABELS: Record<string, string> = { ar: "🇹🇳 Arabe", fr: "🇫🇷 Français", en: "🇬🇧 Anglais" };
 
@@ -20,7 +29,7 @@ type U = { id: string; industry: string | null; locale: string | null };
 export function AudienceCard({ users, activity }: { users: U[]; activity: Map<string, UserActivity> }) {
   const isActive = (u: U) => (activity.get(u.id)?.status ?? "never") !== "never";
 
-  const byIndustry = INDUSTRIES.map((i) => {
+  const byIndustry = ALL_INDUSTRIES.map((i) => {
     const group = users.filter((u) => normalizeIndustry(u.industry) === i.key);
     return { label: `${i.emoji} ${INDUSTRY_LABELS[i.key]}`, total: group.length, active: group.filter(isActive).length };
   }).filter((r) => r.total > 0);

@@ -100,7 +100,7 @@ export default async function DashboardPage({
         </div>
       </form>
 
-      {!normalizeIndustry(user.industry) && <IndustryQuestion t={t} />}
+      {!normalizeIndustry(user.industry) && <IndustryQuestion t={t} activityType={user.activityType} />}
       <GettingStartedCard progress={setup} isServices={user.activityType === "SERVICES"} t={t} />
       {/* Once they've put something in, give them a way back: the home-screen icon. */}
       {setup.hasProduct && <InstallAppCard />}

@@ -499,7 +499,16 @@
       "FASHION": "Fashion & accessories",
       "BEAUTY": "Beauty & perfumes",
       "SERVICES": "Services",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "COACHING": "Coaching & training",
+      "MARKETING": "Marketing & communication",
+      "ARCHITECTURE": "Architecture & design",
+      "CONSULTING": "Consulting & management",
+      "IT": "IT & web",
+      "WELLNESS": "Beauty & wellness",
+      "TRADES": "Construction & trades",
+      "EVENTS": "Events",
+      "SERVICES_OTHER": "Other service"
     },
     "contactEmail": {
       "title": "Get your tips by email 📧",
