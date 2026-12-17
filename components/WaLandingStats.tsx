@@ -54,6 +54,8 @@ export async function WaLandingStats({
   path,
   buttonLabels,
   pixelEvent,
+  site,
+  since: measuredSince = "le 18 octobre 2026 ; avant, seules les visites l'étaient",
   searchParams,
 }: {
   /** The landing's path, e.g. "/adlab". */
@@ -61,7 +63,11 @@ export async function WaLandingStats({
   /** data-cta id of each WhatsApp button → its name in the report. */
   buttonLabels: Record<string, string>;
   /** Meta Pixel event the same clicks are sent as (lib/meta-pixel.ts). */
-  pixelEvent: string;
+  pixelEvent?: string;
+  /** Public address shown in the footnote (default: fluxtunisie.com + path). */
+  site?: string;
+  /** "depuis …" in the footnote: when WhatsApp clicks started being measured. */
+  since?: string;
   searchParams: StatsSearchParams;
 }) {
   const { p, du, au } = await searchParams;
@@ -177,10 +183,14 @@ export async function WaLandingStats({
       </div>
 
       <div className="g-hint" style={{ marginTop: 4 }}>
-        Mesure anonyme de fluxtunisie.com{path} (pas de nom ni d&apos;adresse IP). Les robots sont ignorés, et un
-        clic ne compte que si la page a vraiment été affichée. Les clics WhatsApp sont mesurés depuis le 18 octobre
-        2026 ; avant, seules les visites l&apos;étaient. Le Pixel Meta compte les mêmes clics (événement « {pixelEvent} »)
-        dans le Gestionnaire de publicités.
+        Mesure anonyme de {site ?? `fluxtunisie.com${path}`} (pas de nom ni d&apos;adresse IP). Les robots sont ignorés, et un
+        clic ne compte que si la page a vraiment été affichée. Les clics WhatsApp sont mesurés depuis {measuredSince}.
+        {pixelEvent && (
+          <>
+            {" "}
+            Le Pixel Meta compte les mêmes clics (événement « {pixelEvent} ») dans le Gestionnaire de publicités.
+          </>
+        )}
         {testVisitors.size > 0 && <> Masqués : {testVisitors.size} visiteur(s) de test.</>}
       </div>
     </>

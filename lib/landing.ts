@@ -19,11 +19,14 @@ const cache = new Map<string, string>();
 // appended at serve time so the landing files themselves stay untouched.
 // Counts only visible time; flags clicks on sign-up buttons, and on Ad Lab
 // (/adlab) and the Meta Ads training (/formation) the WhatsApp buttons too
-// (cta "wa:<button>").
-const TRACKER = `<script>(function(){
+// (cta "wa:<button>"). Opening a page once with ?moi=1 stops counting that
+// browser (the owner's own visits).
+export const TRACKER = `<script>(function(){
+var P=window.__fxPath||location.pathname;
+try{if(new URLSearchParams(location.search).get("moi")==="1")localStorage.setItem("fx_me","1");if(localStorage.getItem("fx_me")==="1")return}catch(e){}
 var v;try{v=localStorage.getItem("fx_vid");if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);localStorage.setItem("fx_vid",v)}}catch(e){v="nostore-"+Math.random().toString(36).slice(2)}
 var q=new URLSearchParams(location.search),id=null,active=0,since=Date.now();
-fetch("/api/visit",{method:"POST",keepalive:true,body:JSON.stringify({vid:v,path:location.pathname,ref:document.referrer,us:q.get("utm_source"),um:q.get("utm_medium"),uc:q.get("utm_campaign"),fb:q.has("fbclid")})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)id=j.id}).catch(function(){});
+fetch("/api/visit",{method:"POST",keepalive:true,body:JSON.stringify({vid:v,path:P,ref:document.referrer,us:q.get("utm_source"),um:q.get("utm_medium"),uc:q.get("utm_campaign"),fb:q.has("fbclid")})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)id=j.id}).catch(function(){});
 function tick(){if(!document.hidden){active+=Date.now()-since;since=Date.now()}}
 function send(extra){if(!id)return;var b=JSON.stringify(Object.assign({d:active},extra||{}));if(navigator.sendBeacon){navigator.sendBeacon("/api/visit/"+id,b)}else{fetch("/api/visit/"+id,{method:"POST",body:b,keepalive:true})}}
 document.addEventListener("visibilitychange",function(){if(document.hidden){active+=Date.now()-since;send()}else{since=Date.now()}});
@@ -31,7 +34,7 @@ addEventListener("pagehide",function(){tick();send()});
 setInterval(function(){tick();send()},15000);
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",c=a.getAttribute("data-cta");
 if(c&&h.indexOf("/signup")===0){tick();send({cta:c})}
-else if(h.indexOf("https://wa.me/")===0&&(location.pathname.indexOf("/adlab")===0||location.pathname.indexOf("/formation")===0)){tick();send({cta:"wa:"+(c||"whatsapp")})}},true);
+else if(h.indexOf("https://wa.me/")===0&&(P.indexOf("/adlab")===0||P.indexOf("/formation")===0||P.indexOf("/nadaabidi")===0)){tick();send({cta:"wa:"+(c||"whatsapp")})}},true);
 })();</script>`;
 
 function withTracker(html: string): string {

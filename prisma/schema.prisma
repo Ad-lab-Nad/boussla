@@ -695,6 +695,19 @@ model HomepageBlock {
   @@map("homepage_blocks")
 }
 
+// Editable texts of a standalone public page (today: nadaabidi.com, edited
+// from /admin/monsite). Shape and defaults live in lib/nadaabidi/content.ts.
+model SiteContent {
+  key      String @id
+  content  Json
+  // The version before the last save, for "revenir à la version précédente".
+  previous Json?
+
+  updatedAt DateTime @updatedAt
+
+  @@map("site_contents")
+}
+
 // ==================== AUDIENCE DU SITE ====================
 // One row per landing-page view, recorded by a tiny script app/route.ts
 // injects into the static landing page (see app/api/visit). Anonymous:
