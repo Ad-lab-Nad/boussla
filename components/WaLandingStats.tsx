@@ -48,6 +48,31 @@ function group<T extends Visit>(items: T[], keyOf: (v: T) => string): Row[] {
   return [...map.values()].sort((a, b) => b.visits - a.visits);
 }
 
+type Seen = Visit & {
+  source: string;
+  referrerHost: string | null;
+  utmSource: string | null;
+  country: string | null;
+};
+
+/** For a page that runs no ads: Instagram/Facebook tag their own links like
+ * ad clicks (fbclid), so "Pub Meta" there is really organic traffic. */
+function organicSource(v: Seen): string {
+  if (v.source !== "Pub Meta") return v.source;
+  const from = `${v.utmSource ?? ""} ${v.referrerHost ?? ""}`.toLowerCase();
+  if (/\big\b|instagram/.test(from)) return "Instagram";
+  if (/\bfb\b|facebook|messenger/.test(from)) return "Facebook";
+  return "Instagram ou Facebook";
+}
+
+/** A visit that came from no link, clicked nothing, and either never showed
+ * the page or stayed a few seconds from abroad: the scanners that visit every
+ * new domain while posing as a browser. */
+function isLikelyBot(v: Seen, homeCountry: string): boolean {
+  if (realClicks(v) > 0 || v.referrerHost || v.utmSource) return false;
+  return v.durationMs === 0 || (!!v.country && v.country !== homeCountry && v.durationMs < 30_000);
+}
+
 export type StatsSearchParams = Promise<{ p?: string; du?: string; au?: string }>;
 
 export async function WaLandingStats({
@@ -55,6 +80,7 @@ export async function WaLandingStats({
   buttonLabels,
   pixelEvent,
   site,
+  noAds = false,
   since: measuredSince = "le 18 octobre 2026 ; avant, seules les visites l'étaient",
   searchParams,
 }: {
@@ -66,6 +92,9 @@ export async function WaLandingStats({
   pixelEvent?: string;
   /** Public address shown in the footnote (default: fluxtunisie.com + path). */
   site?: string;
+  /** The page runs no ads: name Instagram/Facebook visits as such and set
+   * aside the likely robots (see isLikelyBot). */
+  noAds?: boolean;
   /** "depuis …" in the footnote: when WhatsApp clicks started being measured. */
   since?: string;
   searchParams: StatsSearchParams;
@@ -79,7 +108,11 @@ export async function WaLandingStats({
     orderBy: { createdAt: "desc" },
   });
   const testVisitors = new Set(all.filter(isTestVisit).map((v) => v.visitorId));
-  const visits = all.filter((v) => !testVisitors.has(v.visitorId));
+  const kept = all.filter((v) => !testVisitors.has(v.visitorId));
+  const visits = noAds
+    ? kept.filter((v) => !isLikelyBot(v, "TN")).map((v) => ({ ...v, source: organicSource(v) }))
+    : kept;
+  const hiddenBots = kept.length - visits.length;
 
   const visitors = new Set(visits.map((v) => v.visitorId)).size;
   const totalDuration = visits.reduce((s, v) => s + v.durationMs, 0);
@@ -154,7 +187,11 @@ export async function WaLandingStats({
 
       <div className="g-card">
         <h2>D&apos;où viennent les visiteurs</h2>
-        <div className="g-hint">« Pub Meta » = clics sur tes publicités Facebook/Instagram.</div>
+        <div className="g-hint">
+          {noAds
+            ? "« Direct » = adresse tapée ou lien sans origine connue (message privé, favori…)."
+            : "« Pub Meta » = clics sur tes publicités Facebook/Instagram."}
+        </div>
         <StatsTable rows={bySource} label="Source" empty="Aucune visite sur cette période." />
       </div>
 
@@ -192,6 +229,13 @@ export async function WaLandingStats({
           </>
         )}
         {testVisitors.size > 0 && <> Masqués : {testVisitors.size} visiteur(s) de test.</>}
+        {hiddenBots > 0 && (
+          <>
+            {" "}
+            Mises à part : {hiddenBots} visite(s) de robots probables (aucun lien d&apos;origine, aucun clic, et page jamais
+            affichée ou vue quelques secondes depuis l&apos;étranger).
+          </>
+        )}
       </div>
     </>
   );

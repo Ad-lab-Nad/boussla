@@ -37,6 +37,7 @@ export default function MonSitePage({ searchParams }: { searchParams: StatsSearc
       <WaLandingStats
         path="/nadaabidi"
         site="nadaabidi.com"
+        noAds
         since="le 17 décembre 2026"
         buttonLabels={BUTTON_LABELS}
         searchParams={searchParams}
